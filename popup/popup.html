@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="panel">
+      <section class="hero">
+        <div class="hero-badge">Ordered page search</div>
+        <h1>Turn simple phrases into tight ordered matches.</h1>
+        <p>Stack terms in sequence, preview the regex idea instantly, and highlight the smallest matching windows on the page.</p>
+      </section>
+
+      <form id="search-form" class="search-form">
+        <section class="surface">
+          <div class="toolbar">
+            <div>
+              <div class="section-kicker">Search sequence</div>
+              <div class="section-title">Terms in order</div>
+            </div>
+            <div class="toolbar-controls">
+              <label class="checkbox">
+                <input id="case-sensitive" type="checkbox">
+                Case sensitive
+              </label>
+              <label class="checkbox">
+                <input id="override-find-shortcut" type="checkbox">
+                Override Cmd/Ctrl+F
+              </label>
+            </div>
+          </div>
+
+          <div class="mode-switch" role="tablist" aria-label="Search mode">
+            <button class="mode-button is-selected" id="terms-mode-button" type="button">Terms</button>
+            <button class="mode-button" id="regex-mode-button" type="button">Regex</button>
+          </div>
+
+          <section class="mode-panel" id="terms-panel">
+            <div class="section-kicker">Terms builder</div>
+            <div class="term-list" id="term-list"></div>
+            <button class="button subtle add-button" id="add-term" type="button">Add another term</button>
+          </section>
+
+          <section class="mode-panel" id="regex-panel" hidden>
+            <div class="section-kicker">Regex pattern</div>
+            <textarea
+              class="regex-input"
+              id="regex-input"
+              rows="4"
+              placeholder="Example: something[\s\S]*?cool"
+            ></textarea>
+            <p class="regex-note">Use a JavaScript regex pattern without the surrounding slashes.</p>
+          </section>
+
+          <div class="controls-row">
+            <div class="preset-control">
+              <span class="color-copy">
+                <span class="section-kicker">Highlight color</span>
+                <span class="color-value" id="highlight-color-value">Golden glow</span>
+              </span>
+              <div class="preset-grid" id="highlight-presets">
+                <button class="preset-button" type="button" data-color="#ffe082" data-label="Golden glow">
+                  <span class="preset-swatch" style="--preset-color: #ffe082"></span>
+                  <span class="preset-name">Gold</span>
+                </button>
+                <button class="preset-button" type="button" data-color="#c084fc" data-label="Purple mist">
+                  <span class="preset-swatch" style="--preset-color: #c084fc"></span>
+                  <span class="preset-name">Purple</span>
+                </button>
+                <button class="preset-button" type="button" data-color="#6ee7b7" data-label="Sea glass">
+                  <span class="preset-swatch" style="--preset-color: #6ee7b7"></span>
+                  <span class="preset-name">Mint</span>
+                </button>
+                <button class="preset-button" type="button" data-color="#fda4af" data-label="Rose glow">
+                  <span class="preset-swatch" style="--preset-color: #fda4af"></span>
+                  <span class="preset-name">Rose</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="surface preview-surface">
+          <div class="section-kicker">Generated regex</div>
+          <pre class="preview" id="regex-preview">Add at least one search term.</pre>
+          <p class="preview-note" id="preview-note">The preview shows the ordered regex idea. The page search highlights the tightest literal windows instead of giant spans.</p>
+        </section>
+
+        <div class="actions">
+          <button class="button primary" id="search-button" type="submit">Search page</button>
+          <button class="button ghost" id="clear-button" type="button">Clear highlights</button>
+        </div>
+
+        <section class="surface navigation-surface">
+          <div class="navigation-header">
+            <div>
+              <div class="section-kicker">Result navigation</div>
+              <div class="navigation-title">Step through matches</div>
+            </div>
+            <div class="navigation-hint">Press Enter again for next</div>
+          </div>
+          <div class="navigation-row">
+            <button class="button ghost nav-button" id="previous-result" type="button">Previous</button>
+            <div class="navigation-status" id="navigation-status">No active results yet.</div>
+            <button class="button ghost nav-button" id="next-result" type="button">Next</button>
+          </div>
+        </section>
+      </form>
+
+      <section class="surface status-surface" id="status-surface" data-state="idle">
+        <div class="section-kicker">Status</div>
+        <div class="status" id="status-message">Ready to search the active tab.</div>
+      </section>
+    </main>
+
+    <script src="../shared/regex-builder.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

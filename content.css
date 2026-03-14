@@ -1,0 +1,17 @@
+.ordered-multi-text-search-highlight {
+  background: var(--ordered-multi-text-search-highlight-bg, #ffe082);
+  border-radius: 0.2em;
+  box-shadow: var(--ordered-multi-text-search-highlight-shadow, 0 0 0 1px #ffb300);
+  color: var(--ordered-multi-text-search-highlight-text, inherit);
+}
+
+.ordered-multi-text-search-highlight.is-active {
+  background: var(--ordered-multi-text-search-highlight-active-bg, #ffd54f);
+  box-shadow: var(
+    --ordered-multi-text-search-highlight-active-shadow,
+    0 0 0 2px rgba(255, 179, 0, 0.95),
+    0 0 0 5px rgba(255, 179, 0, 0.24)
+  );
+  position: relative;
+  z-index: 1;
+}
