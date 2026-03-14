@@ -37,3 +37,13 @@ The popup also includes:
 * The generated regex preview is most accurate as an explanation for `Terms` mode; the actual `Terms` matcher is optimized for tighter windows.
 * The `Cmd/Ctrl+F` override is off by default.
 * Some Firefox pages such as `about:` pages do not allow content scripts, so the extension will not run there.
+
+## Packaging
+
+To create an AMO upload zip with the extension files at the archive root:
+
+```bash
+./scripts/package-amo.sh
+```
+
+The script writes the archive to `dist/ordered-multi-text-search-amo.zip`.

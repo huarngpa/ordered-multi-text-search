@@ -42,7 +42,13 @@
   ],
   "browser_specific_settings": {
     "gecko": {
-      "strict_min_version": "57.0"
+      "id": "ordered-multi-text-search@com.github.huarnpa",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      },
+      "strict_min_version": "140.0"
     }
   }
 }
